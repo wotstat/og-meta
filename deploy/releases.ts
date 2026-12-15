@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import {
-  closeSync, copyFileSync, cpSync, createReadStream, existsSync, fsyncSync, linkSync, lstatSync, mkdirSync,
+  chmodSync, closeSync, copyFileSync, cpSync, createReadStream, existsSync, fsyncSync, linkSync, lstatSync, mkdirSync,
   mkdtempSync, openSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync
 } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
@@ -154,6 +154,8 @@ export async function publish(root: string, source: string) {
       if (!existsSync(shared)) linkSync(join(destination, name), shared)
       else if (await digest(shared) !== checksum) throw new Error(`Asset path reused with different contents: ${name}`)
     }
+    // Reusing a release must give nginx the same access as a fresh publish.
+    chmodSync(destination, 0o755)
     return actual.id
   }
 
@@ -179,6 +181,8 @@ export async function publish(root: string, source: string) {
       linkSync(shared, join(staging, name))
     }
 
+    // The nginx worker needs to traverse the release directory created by mkdtemp.
+    chmodSync(staging, 0o755)
     renameSync(staging, destination)
   } finally {
     rmSync(staging, { recursive: true, force: true })

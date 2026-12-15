@@ -44,5 +44,5 @@ docker compose -p og-meta-dev -f docker-compose.dev.yaml restart og-meta
 
 Конфигурация Nginx и настройка ClickHouse — в [server-config](../server-config/README.md).
 При деплоях перезагружается только внутренний Nginx.
-Для перехода на JPEG нужно один раз применить обновлённый внешний конфиг
-`sites-available/og.wotstat.info`, пропускающий `/analytics/image.jpg`.
+Внешний Nginx и [внутренний шлюз](deploy/gateway.conf) должны принимать
+оба формата превью и длинные заголовки `Location` с адресом страницы.
