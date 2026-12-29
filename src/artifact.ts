@@ -14,6 +14,7 @@ export type PageMeta = {
   hasImage: boolean
   title: string
   description?: string
+  canonical?: string
   imageAlt?: string
   revisionKey?: string
   cache: { htmlSeconds: number, imageSeconds: number }
