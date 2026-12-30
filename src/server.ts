@@ -47,6 +47,8 @@ export function startServer(artifact: Artifact, resolver: MetaResolver, pool: Re
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': `public, max-age=${Math.min(300, Math.max(0, meta.cache.htmlSeconds))}`,
+        // С canonical в HTML Telegram может показать общую таблицу вместо сравнения.
+        ...(meta.canonical && { Link: `<${meta.canonical}>; rel="canonical"` }),
         Vary: 'X-Forwarded-Host',
       },
     })

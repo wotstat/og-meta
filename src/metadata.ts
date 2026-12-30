@@ -49,7 +49,6 @@ export function renderHtml(artifact: Artifact, page: URL, meta: PageMeta, imageO
   }
 
   const tags = [`<title>${Bun.escapeHTML(meta.title)}</title>`]
-  if (meta.canonical) tags.push(`<link rel="canonical" href="${Bun.escapeHTML(meta.canonical)}">`)
 
   for (const [key, value] of Object.entries(properties))
     tags.push(`<meta property="${key}" content="${Bun.escapeHTML(value)}">`)
