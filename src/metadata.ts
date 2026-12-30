@@ -21,7 +21,7 @@ export function renderHtml(artifact: Artifact, page: URL, meta: PageMeta, imageO
   const properties: Record<string, string> = {
     'og:type': 'website',
     'og:title': meta.title,
-    'og:url': meta.canonical ?? page.href,
+    'og:url': page.href,
   }
 
   const names: Record<string, string> = {
